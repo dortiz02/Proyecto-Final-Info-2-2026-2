@@ -1,4 +1,4 @@
-QT += core gui widgets
+QT += core gui widgets multimedia
 
 CONFIG += c++17
 TARGET = sonic1903
@@ -17,7 +17,8 @@ SOURCES += \
     src/proyectilmortero.cpp \
     src/agenteartillero.cpp \
     src/motornivel.cpp \
-    src/lienzojuego.cpp
+    src/lienzojuego.cpp \
+    src/gestoraudio.cpp
 
 HEADERS += \
     include/entidadfisica.h \
@@ -29,4 +30,5 @@ HEADERS += \
     include/proyectilmortero.h \
     include/agenteartillero.h \
     include/motornivel.h \
-    include/lienzojuego.h
+    include/lienzojuego.h \
+    include/gestoraudio.h
