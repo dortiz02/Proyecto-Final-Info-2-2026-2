@@ -15,7 +15,8 @@ SOURCES += \
     src/itemrecolectable.cpp \
     src/torretelegrafo.cpp \
     src/proyectilmortero.cpp \
-    src/agenteartillero.cpp
+    src/agenteartillero.cpp \
+    src/motornivel.cpp
 
 HEADERS += \
     include/entidadfisica.h \
@@ -25,4 +26,5 @@ HEADERS += \
     include/itemrecolectable.h \
     include/torretelegrafo.h \
     include/proyectilmortero.h \
-    include/agenteartillero.h
+    include/agenteartillero.h \
+    include/motornivel.h
