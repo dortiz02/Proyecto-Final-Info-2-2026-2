@@ -12,7 +12,16 @@ private:
     double gravedad;
     double coefFriccionActual;
 
+    bool modoHiperVeloz;
+    bool modoAcorazado;
+    double tiempoEstadoRestante;
+    double tiempoInvulnerable;
+
 public:
+    static const int ESTADO_NORMAL = 0;
+    static const int ESTADO_HIPERVELOZ = 1;
+    static const int ESTADO_ACORAZADO = 2;
+
     PersonajeSonic(double xInicial = 60.0, double yInicial = 360.0);
     virtual ~PersonajeSonic();
 
@@ -21,13 +30,17 @@ public:
     void acelerarHorizontal(int direccion, double dt);
     void saltar(double velocidadBase = 460.0);
     void aterrizarEn(double alturaPlataforma);
+    void activarCaracteristica(int tipoEstado, double duracionSegundos);
     void agregarAnillo();
-    void recibirDano();
+    bool recibirDano();
 
     int getVidas() const;
     int getAnillos() const;
     bool estaEnSuelo() const;
     bool estaMirandoDerecha() const;
+    bool esHiperVeloz() const;
+    bool esAcorazado() const;
+    double getTiempoEstadoRestante() const;
     double getCoefFriccion() const;
 
     void setEnSuelo(bool estado);
