@@ -12,6 +12,8 @@ private:
     double velPercibidaX;
     double velPercibidaY;
     int cuadranteDetectado;
+    double objetivoPredichoX;
+    double objetivoPredichoY;
     int resistenciaBlindaje;
 
 public:
@@ -22,9 +24,15 @@ public:
 
     // 1. Percepcion
     void percibir(const PersonajeSonic& sonic);
+    // 2. Razonamiento
+    void razonar(double tiempoVueloEstimado);
+    // 3. Accion
+    ProyectilMortero* actuar(double tiempoVueloEstimado);
 
     int getCuadranteDetectado() const;
     int getResistenciaBlindaje() const;
+    double getObjetivoPredichoX() const;
+    double getObjetivoPredichoY() const;
     void recibirImpactoSonic();
 };
 
