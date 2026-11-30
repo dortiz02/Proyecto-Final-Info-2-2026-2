@@ -19,7 +19,7 @@ VentanaPrincipal::VentanaPrincipal(QWidget* parent)
     comboDificultad = new QComboBox(this);
     comboDificultad->addItem("Dificultad: Cadete (Normal)");
     comboDificultad->addItem("Dificultad: Veterano del Istmo (Viento + IA Adaptativa)");
-    lblEstado = new QLabel("Controles: A/D/W/S o Flechas | Espacio: Saltar (N1) / Spin Dash (N2)", this);
+    lblEstado = new QLabel("A/D/W/S o Flechas | Espacio: Saltar / Spin Dash | R: Reiniciar nivel", this);
 
     btnNivel1->setFocusPolicy(Qt::NoFocus);
     btnNivel2->setFocusPolicy(Qt::NoFocus);
@@ -35,7 +35,6 @@ VentanaPrincipal::VentanaPrincipal(QWidget* parent)
     layoutPrincipal->addWidget(lienzo, 1);
     setCentralWidget(central);
 
-    // Conexiones con sintaxis moderna de punteros a funcion de Qt
     connect(btnNivel1, &QPushButton::clicked, this, &VentanaPrincipal::iniciarNivel1);
     connect(btnNivel2, &QPushButton::clicked, this, &VentanaPrincipal::iniciarNivel2);
     connect(timerSimulacion, &QTimer::timeout, this, &VentanaPrincipal::cicloJuego);
@@ -50,13 +49,17 @@ VentanaPrincipal::~VentanaPrincipal() {
 }
 
 void VentanaPrincipal::iniciarNivel1() {
+    teclaIzq = teclaDer = teclaArr = teclaAba = false;
     motor->iniciarNivel(1, comboDificultad->currentIndex());
+    lblEstado->setText("Nivel 1: Recoge los 5 telegramas y llega al tren antes de que acabe el tiempo.");
     audio->iniciarMusicaFondo();
     setFocus();
 }
 
 void VentanaPrincipal::iniciarNivel2() {
+    teclaIzq = teclaDer = teclaArr = teclaAba = false;
     motor->iniciarNivel(2, comboDificultad->currentIndex());
+    lblEstado->setText("Nivel 2: Activa las 3 torres con Spin Dash (Espacio) y destruye la torreta naval.");
     audio->iniciarMusicaFondo();
     setFocus();
 }
@@ -65,18 +68,27 @@ void VentanaPrincipal::cicloJuego() {
     double dt = 0.016;
     PersonajeSonic* s = motor->getSonic();
 
-    if (motor->getNivelActual() == 1) {
-        if (teclaIzq) s->acelerarHorizontal(-1, dt);
-        if (teclaDer) s->acelerarHorizontal(1, dt);
-    } else {
-        int dx = (teclaDer ? 1 : 0) - (teclaIzq ? 1 : 0);
-        int dy = (teclaAba ? 1 : 0) - (teclaArr ? 1 : 0);
-        if (dx != 0 || dy != 0) {
-            s->moverCenital(dx, dy, dt);
+    if (!motor->esVictoria() && !motor->esDerrota()) {
+        if (motor->getNivelActual() == 1) {
+            if (teclaIzq) s->acelerarHorizontal(-1, dt);
+            if (teclaDer) s->acelerarHorizontal(1, dt);
+        } else {
+            int dx = (teclaDer ? 1 : 0) - (teclaIzq ? 1 : 0);
+            int dy = (teclaAba ? 1 : 0) - (teclaArr ? 1 : 0);
+            if (dx != 0 || dy != 0) {
+                s->moverCenital(dx, dy, dt);
+            }
         }
+        motor->actualizar(dt);
+    } else if (motor->esVictoria()) {
+        if (motor->getNivelActual() == 1) {
+            lblEstado->setText("¡Nivel 1 Completado! Presiona '2' o el boton Nivel 2 para ir al Puerto de Colon.");
+        } else {
+            lblEstado->setText("¡VICTORIA HISTORICA! Reactivaste las comunicaciones en Colon. Presiona R para jugar de nuevo.");
+        }
+    } else if (motor->esDerrota()) {
+        lblEstado->setText("Mision fallida. Presiona la tecla 'R' para reintentar el nivel.");
     }
-
-    motor->actualizar(dt);
 
     if (motor->consumirEventoSalto()) audio->reproducirSalto();
     if (motor->consumirEventoItem()) audio->reproducirItem();
@@ -91,7 +103,16 @@ void VentanaPrincipal::keyPressEvent(QKeyEvent* event) {
     if (event->key() == Qt::Key_W || event->key() == Qt::Key_Up) teclaArr = true;
     if (event->key() == Qt::Key_S || event->key() == Qt::Key_Down) teclaAba = true;
 
-    if (event->key() == Qt::Key_Space) {
+    if (event->key() == Qt::Key_R) {
+        if (motor->getNivelActual() == 1) iniciarNivel1();
+        else iniciarNivel2();
+    } else if (event->key() == Qt::Key_2) {
+        iniciarNivel2();
+    } else if (event->key() == Qt::Key_1) {
+        iniciarNivel1();
+    }
+
+    if (event->key() == Qt::Key_Space && !motor->esVictoria() && !motor->esDerrota()) {
         if (motor->getNivelActual() == 1) {
             if (motor->getSonic()->estaEnSuelo()) {
                 motor->getSonic()->saltar();
