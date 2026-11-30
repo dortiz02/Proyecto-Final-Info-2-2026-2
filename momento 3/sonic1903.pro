@@ -16,7 +16,8 @@ SOURCES += \
     src/torretelegrafo.cpp \
     src/proyectilmortero.cpp \
     src/agenteartillero.cpp \
-    src/motornivel.cpp
+    src/motornivel.cpp \
+    src/lienzojuego.cpp
 
 HEADERS += \
     include/entidadfisica.h \
@@ -27,4 +28,5 @@ HEADERS += \
     include/torretelegrafo.h \
     include/proyectilmortero.h \
     include/agenteartillero.h \
-    include/motornivel.h
+    include/motornivel.h \
+    include/lienzojuego.h
