@@ -20,16 +20,20 @@ LienzoJuego::~LienzoJuego() {
 
 void LienzoJuego::cargarSprites() {
     QString appDir = QCoreApplication::applicationDirPath();
-    const int CANT_RUTAS = 8;
+    const int CANT_RUTAS = 12;
     QString candidatos[CANT_RUTAS] = {
         "assets/sprites/",
         "../assets/sprites/",
         "../../assets/sprites/",
+        "../../../assets/sprites/",
+        "../../../../assets/sprites/",
         "momento 3/assets/sprites/",
         "../momento 3/assets/sprites/",
         appDir + "/assets/sprites/",
         appDir + "/../assets/sprites/",
-        appDir + "/../../assets/sprites/"
+        appDir + "/../../assets/sprites/",
+        appDir + "/../../../assets/sprites/",
+        appDir + "/../../../../assets/sprites/"
     };
 
     for (int i = 0; i < CANT_RUTAS; i++) {
