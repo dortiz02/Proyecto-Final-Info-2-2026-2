@@ -31,7 +31,7 @@ void PersonajeSonic::actualizarFisica(double dt) {
     // En modo Impaciente/Hiper-Veloz la friccion de frenado baja a la mitad (derrapa mas)
     double friccionEfectiva = coefFriccionActual;
     if (modoHiperVeloz) {
-        friccionEfectiva *= 0.45;
+        friccionEfectiva *= 0.42;
     }
 
     if (enSuelo && std::abs(vx) > 1.0) {
@@ -46,7 +46,6 @@ void PersonajeSonic::actualizarFisica(double dt) {
     }
 
     if (!enSuelo) {
-        // En modo Acorazado/Pesado cae un 25% mas rapido por su mayor peso
         double gravedadEfectiva = modoAcorazado ? (gravedad * 1.25) : gravedad;
         vy += gravedadEfectiva * dt;
     }
@@ -60,11 +59,14 @@ void PersonajeSonic::acelerarHorizontal(int direccion, double dt) {
     double velMaxima = 280.0;
 
     if (modoHiperVeloz) {
-        // Ventaja Impaciente: +80% velocidad maxima
         velMaxima *= 1.80;
-        aceleracion *= 1.35;
+        // Si intenta frenar en direccion contraria mientras va hiper-veloz, le cuesta mas por inercia
+        if ((direccion < 0 && vx > 40.0) || (direccion > 0 && vx < -40.0)) {
+            aceleracion *= 0.55;
+        } else {
+            aceleracion *= 1.35;
+        }
     } else if (modoAcorazado) {
-        // Desventaja Acorazado: arranque mas pesado, aunque no se hunde en el lodo
         aceleracion *= 0.75;
         velMaxima *= 0.85;
     } else if (coefFriccionActual > 0.75) {
@@ -84,7 +86,6 @@ void PersonajeSonic::acelerarHorizontal(int direccion, double dt) {
 
 void PersonajeSonic::saltar(double velocidadBase) {
     if (enSuelo) {
-        // Desventaja de Acorazado/Pesado: velocidad inicial de salto se reduce 35%
         double impulso = modoAcorazado ? (velocidadBase * 0.65) : velocidadBase;
         vy = -impulso;
         enSuelo = false;
@@ -124,7 +125,6 @@ bool PersonajeSonic::recibirDano() {
         return false;
     }
     if (modoAcorazado) {
-        // Ventaja de Acorazado: absorbe un golpe directo y pierde el blindaje
         modoAcorazado = false;
         tiempoEstadoRestante = 0.0;
         masa = 1.0;
@@ -138,12 +138,26 @@ bool PersonajeSonic::recibirDano() {
     return true;
 }
 
+void PersonajeSonic::reiniciarEstado(double xInicial, double yInicial) {
+    x = xInicial;
+    y = yInicial;
+    vx = 0.0;
+    vy = 0.0;
+    enSuelo = true;
+    modoHiperVeloz = false;
+    modoAcorazado = false;
+    masa = 1.0;
+    tiempoEstadoRestante = 0.0;
+    tiempoInvulnerable = 0.0;
+}
+
 int PersonajeSonic::getVidas() const { return vidas; }
 int PersonajeSonic::getAnillos() const { return anillos; }
 bool PersonajeSonic::estaEnSuelo() const { return enSuelo; }
 bool PersonajeSonic::estaMirandoDerecha() const { return mirandoDerecha; }
 bool PersonajeSonic::esHiperVeloz() const { return modoHiperVeloz; }
 bool PersonajeSonic::esAcorazado() const { return modoAcorazado; }
+bool PersonajeSonic::esInvulnerable() const { return tiempoInvulnerable > 0.0; }
 double PersonajeSonic::getTiempoEstadoRestante() const { return tiempoEstadoRestante; }
 double PersonajeSonic::getCoefFriccion() const { return coefFriccionActual; }
 
@@ -151,5 +165,10 @@ void PersonajeSonic::setEnSuelo(bool estado) { enSuelo = estado; }
 void PersonajeSonic::setCoefFriccion(double mu) {
     if (mu >= 0.0) {
         coefFriccionActual = mu;
+    }
+}
+void PersonajeSonic::setVidas(int nuevasVidas) {
+    if (nuevasVidas >= 0) {
+        vidas = nuevasVidas;
     }
 }

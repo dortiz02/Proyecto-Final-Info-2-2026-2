@@ -33,6 +33,7 @@ public:
     void activarCaracteristica(int tipoEstado, double duracionSegundos);
     void agregarAnillo();
     bool recibirDano();
+    void reiniciarEstado(double xInicial, double yInicial);
 
     int getVidas() const;
     int getAnillos() const;
@@ -40,11 +41,13 @@ public:
     bool estaMirandoDerecha() const;
     bool esHiperVeloz() const;
     bool esAcorazado() const;
+    bool esInvulnerable() const;
     double getTiempoEstadoRestante() const;
     double getCoefFriccion() const;
 
     void setEnSuelo(bool estado);
     void setCoefFriccion(double mu);
+    void setVidas(int nuevasVidas);
 };
 
 #endif
