@@ -13,7 +13,8 @@ SOURCES += \
     src/personajesonic.cpp \
     src/obstaculopendulo.cpp \
     src/itemrecolectable.cpp \
-    src/torretelegrafo.cpp
+    src/torretelegrafo.cpp \
+    src/proyectilmortero.cpp
 
 HEADERS += \
     include/entidadfisica.h \
@@ -21,4 +22,5 @@ HEADERS += \
     include/personajesonic.h \
     include/obstaculopendulo.h \
     include/itemrecolectable.h \
-    include/torretelegrafo.h
+    include/torretelegrafo.h \
+    include/proyectilmortero.h
