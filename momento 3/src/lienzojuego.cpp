@@ -52,6 +52,24 @@ void LienzoJuego::paintEvent(QPaintEvent* event) {
         dibujarNivel2(p);
     }
     dibujarHUD(p);
+
+    if (motor->esVictoria() || motor->esDerrota()) {
+        p.fillRect(QRectF(210, 190, 540, 130), QColor(15, 23, 42, 230));
+        p.setPen(QPen(motor->esVictoria() ? QColor(46, 213, 115) : QColor(235, 77, 75), 3));
+        p.drawRect(QRectF(210, 190, 540, 130));
+
+        p.setFont(QFont("Segoe UI", 16, QFont::Bold));
+        p.setPen(Qt::white);
+        QString titulo = motor->esVictoria()
+                             ? (motor->getNivelActual() == 1 ? "¡NIVEL 1 COMPLETADO!" : "¡VICTORIA EN EL PUERTO DE COLON!")
+                             : "¡MISION FALLIDA!";
+        QString sub = motor->esVictoria()
+                          ? (motor->getNivelActual() == 1 ? "Presiona la tecla '2' para avanzar al Nivel 2" : "Has defendido las comunicaciones del Istmo (Tecla R para reiniciar)")
+                          : "Presiona la tecla 'R' para reintentar el nivel";
+        p.drawText(QRectF(220, 208, 520, 40), Qt::AlignCenter, titulo);
+        p.setFont(QFont("Segoe UI", 11));
+        p.drawText(QRectF(220, 255, 520, 40), Qt::AlignCenter, sub);
+    }
 }
 
 void LienzoJuego::dibujarNivel1(QPainter& p) {
@@ -66,14 +84,12 @@ void LienzoJuego::dibujarNivel1(QPainter& p) {
     p.save();
     p.translate(-camX, 0.0);
 
-    // Arboles decorativos de la selva del Darien
     for (int ax = 40; ax < 2500; ax += 160) {
         if (cacheSprites.count("arbol.png")) {
             p.drawPixmap(ax, 382, 56, 58, cacheSprites["arbol.png"]);
         }
     }
 
-    // Plataformas, rieles y pantanos de lodo
     const std::vector<PlataformaTerreno>& plats = motor->getPlataformas();
     for (size_t i = 0; i < plats.size(); i++) {
         const PlataformaTerreno& pl = plats[i];
@@ -91,13 +107,11 @@ void LienzoJuego::dibujarNivel1(QPainter& p) {
         }
     }
 
-    // Locomotora meta al final del Corte de Culebra (x = 2480)
     p.fillRect(QRectF(2480, 355, 110, 85), QColor(45, 52, 64));
     p.fillRect(QRectF(2495, 325, 24, 30), QColor(25, 30, 38));
     p.setPen(Qt::white);
     p.drawText(QRectF(2480, 385, 110, 25), Qt::AlignCenter, "TREN A COLON");
 
-    // Gruas pendulo (Fisica 2)
     const std::vector<ObstaculoPendulo*>& pends = motor->getPendulos();
     for (size_t i = 0; i < pends.size(); i++) {
         ObstaculoPendulo* pd = pends[i];
@@ -110,7 +124,6 @@ void LienzoJuego::dibujarNivel1(QPainter& p) {
         p.drawRect(QRectF(pd->getX(), pd->getY(), pd->getAncho(), pd->getAlto()));
     }
 
-    // Items recolectables
     const std::vector<ItemRecolectable*>& items = motor->getItems();
     for (size_t i = 0; i < items.size(); i++) {
         ItemRecolectable* it = items[i];
@@ -127,7 +140,6 @@ void LienzoJuego::dibujarNivel1(QPainter& p) {
         }
     }
 
-    // Dibujar Sonic con aura si tiene activa alguna de las 2 caracteristicas
     if (sonic->esHiperVeloz()) {
         p.setBrush(QColor(255, 165, 0, 110));
         p.setPen(Qt::NoPen);
@@ -148,22 +160,18 @@ void LienzoJuego::dibujarNivel1(QPainter& p) {
 }
 
 void LienzoJuego::dibujarNivel2(QPainter& p) {
-    // Mar Caribe de fondo
     p.fillRect(rect(), QColor(24, 102, 156));
 
-    // Acorazado USS Nashville arriba
     p.setBrush(QColor(68, 76, 90));
     p.setPen(QPen(QColor(35, 40, 50), 3));
     p.drawRoundedRect(QRectF(180, 48, 600, 88), 18, 18);
     p.setPen(Qt::white);
-    p.drawText(QRectF(195, 54, 180, 22), "ACORAZADO USS NASHVILLE");
+    p.drawText(QRectF(195, 54, 210, 22), "ACORAZADO USS NASHVILLE");
 
-    // Explanada del Muelle de Colon (vista cenital fija)
     p.setBrush(QColor(186, 146, 96));
     p.setPen(QPen(QColor(82, 50, 20), 6));
     p.drawRect(QRectF(110, 150, 740, 335));
 
-    // Barricadas reflectoras interiores
     const std::vector<PlataformaTerreno>& plats = motor->getPlataformas();
     for (size_t i = 0; i < plats.size(); i++) {
         const PlataformaTerreno& b = plats[i];
@@ -172,7 +180,6 @@ void LienzoJuego::dibujarNivel2(QPainter& p) {
         p.drawRect(QRectF(b.x, b.y, b.ancho, b.alto));
     }
 
-    // 3 Torres telegraficas
     const std::vector<TorreTelegrafo*>& torres = motor->getTorres();
     for (size_t i = 0; i < torres.size(); i++) {
         TorreTelegrafo* t = torres[i];
@@ -186,7 +193,6 @@ void LienzoJuego::dibujarNivel2(QPainter& p) {
         }
     }
 
-    // Items en el muelle
     const std::vector<ItemRecolectable*>& items = motor->getItems();
     for (size_t i = 0; i < items.size(); i++) {
         ItemRecolectable* it = items[i];
@@ -199,7 +205,6 @@ void LienzoJuego::dibujarNivel2(QPainter& p) {
         }
     }
 
-    // Agente Inteligente (Torreta Naval) y mira de prediccion aprendida
     AgenteArtillero* ag = motor->getAgenteNaval();
     if (ag != nullptr) {
         if (cacheSprites.count("torreta.png")) {
@@ -207,12 +212,10 @@ void LienzoJuego::dibujarNivel2(QPainter& p) {
         } else {
             p.fillRect(QRectF(ag->getX(), ag->getY(), ag->getAncho(), ag->getAlto()), Qt::darkGray);
         }
-        // Mira punteada mostrando donde razona el agente
         p.setPen(QPen(QColor(235, 64, 52, 160), 1, Qt::DashLine));
         p.drawEllipse(QPointF(ag->getObjetivoPredichoX(), ag->getObjetivoPredichoY()), 18, 18);
     }
 
-    // Proyectiles de mortero y sus sombras crecientes en 2.5D
     const std::vector<ProyectilMortero*>& proys = motor->getProyectiles();
     for (size_t i = 0; i < proys.size(); i++) {
         ProyectilMortero* pr = proys[i];
@@ -235,14 +238,12 @@ void LienzoJuego::dibujarNivel2(QPainter& p) {
         }
     }
 
-    // Sonic en vista cenital (normal o Spin Dash)
     PersonajeSonic* sonic = motor->getSonic();
     std::string spSonic = sonic->estaEnSpinDash() ? "sonic_spin.png" : "sonic_run.png";
     if (cacheSprites.count(spSonic)) {
         p.drawPixmap((int)sonic->getX(), (int)sonic->getY(), (int)sonic->getAncho(), (int)sonic->getAlto(), cacheSprites[spSonic]);
     }
 
-    // Indicador visual de rafagas de viento costero
     if (motor->hayRafagaViento()) {
         p.setPen(QPen(QColor(180, 235, 255, 190), 2, Qt::DashLine));
         for (int wy = 180; wy <= 450; wy += 45) {
