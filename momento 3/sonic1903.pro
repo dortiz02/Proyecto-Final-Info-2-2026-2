@@ -11,10 +11,12 @@ SOURCES += \
     src/entidadfisica.cpp \
     src/excepcionjuego.cpp \
     src/personajesonic.cpp \
-    src/obstaculopendulo.cpp
+    src/obstaculopendulo.cpp \
+    src/itemrecolectable.cpp
 
 HEADERS += \
     include/entidadfisica.h \
     include/excepcionjuego.h \
     include/personajesonic.h \
-    include/obstaculopendulo.h
+    include/obstaculopendulo.h \
+    include/itemrecolectable.h
