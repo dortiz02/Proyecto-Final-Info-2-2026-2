@@ -17,6 +17,8 @@ private:
 
     void cargarSprites();
     void dibujarNivel1(QPainter& p);
+    void dibujarNivel2(QPainter& p);
+    void dibujarHUD(QPainter& p);
 
 protected:
     virtual void paintEvent(QPaintEvent* event) override;
