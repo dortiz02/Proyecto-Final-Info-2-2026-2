@@ -40,6 +40,9 @@ private:
     std::vector<TorreTelegrafo*> torres;
     std::vector<ProyectilMortero*> proyectiles;
 
+    void construirNivel1();
+    void actualizarNivel1(double dt);
+
 public:
     static const int DIFICULTAD_CADETE = 0;
     static const int DIFICULTAD_VETERANO = 1;
