@@ -2,6 +2,7 @@
 #define VENTANAPRINCIPAL_H
 
 #include <QMainWindow>
+#include <QStackedWidget>
 #include <QTimer>
 #include <QPushButton>
 #include <QComboBox>
@@ -19,6 +20,22 @@ private:
     GestorAudio* audio;
     QTimer* timerSimulacion;
 
+    QStackedWidget* pilaPantallas;
+    int nivelSeleccionado;
+
+    QPushButton* btnMenuJugar;
+    QPushButton* btnMenuSalir;
+
+    QPushButton* btnSelNivel1;
+    QPushButton* btnSelNivel2;
+    QPushButton* btnVolverInicio;
+
+    QLabel* lblNivelElegido;
+    QPushButton* btnDifNormal;
+    QPushButton* btnDifVeterano;
+    QPushButton* btnVolverNiveles;
+
+    QPushButton* btnVolverMenu;
     QPushButton* btnNivel1;
     QPushButton* btnNivel2;
     QComboBox* comboDificultad;
@@ -29,7 +46,18 @@ private:
     bool teclaArr;
     bool teclaAba;
 
+    QWidget* crearPantallaInicio();
+    QWidget* crearPantallaSeleccionNivel();
+    QWidget* crearPantallaDificultad();
+    QWidget* crearPantallaJuego();
+
 private slots:
+    void mostrarMenuInicio();
+    void mostrarSeleccionNivel();
+    void elegirNivel1();
+    void elegirNivel2();
+    void comenzarPartidaNormal();
+    void comenzarPartidaVeterano();
     void iniciarNivel1();
     void iniciarNivel2();
     void cicloJuego();
