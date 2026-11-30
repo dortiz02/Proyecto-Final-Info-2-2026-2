@@ -1,5 +1,6 @@
 #include "gestoraudio.h"
 #include <QFileInfo>
+#include <QCoreApplication>
 #include <QUrl>
 
 GestorAudio::GestorAudio(QObject* parent)
@@ -36,16 +37,21 @@ GestorAudio::~GestorAudio() {
 }
 
 void GestorAudio::localizarCarpetaAudio() {
-    const char* candidatos[5] = {
+    QString appDir = QCoreApplication::applicationDirPath();
+    const int CANT_RUTAS = 8;
+    QString candidatos[CANT_RUTAS] = {
         "assets/audio/",
         "../assets/audio/",
         "../../assets/audio/",
         "momento 3/assets/audio/",
-        "../momento 3/assets/audio/"
+        "../momento 3/assets/audio/",
+        appDir + "/assets/audio/",
+        appDir + "/../assets/audio/",
+        appDir + "/../../assets/audio/"
     };
-    for (int i = 0; i < 5; i++) {
-        if (QFileInfo::exists(QString::fromUtf8(candidatos[i]) + "musica_fondo.wav")) {
-            rutaBaseAudio = candidatos[i];
+    for (int i = 0; i < CANT_RUTAS; i++) {
+        if (QFileInfo::exists(candidatos[i] + "musica_fondo.wav")) {
+            rutaBaseAudio = candidatos[i].toStdString();
             break;
         }
     }
