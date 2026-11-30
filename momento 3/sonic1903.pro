@@ -14,7 +14,8 @@ SOURCES += \
     src/obstaculopendulo.cpp \
     src/itemrecolectable.cpp \
     src/torretelegrafo.cpp \
-    src/proyectilmortero.cpp
+    src/proyectilmortero.cpp \
+    src/agenteartillero.cpp
 
 HEADERS += \
     include/entidadfisica.h \
@@ -23,4 +24,5 @@ HEADERS += \
     include/obstaculopendulo.h \
     include/itemrecolectable.h \
     include/torretelegrafo.h \
-    include/proyectilmortero.h
+    include/proyectilmortero.h \
+    include/agenteartillero.h
