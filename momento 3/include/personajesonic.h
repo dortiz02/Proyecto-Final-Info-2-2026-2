@@ -9,6 +9,8 @@ private:
     int anillos;
     bool enSuelo;
     bool mirandoDerecha;
+    double gravedad;
+    double coefFriccionActual;
 
 public:
     PersonajeSonic(double xInicial = 60.0, double yInicial = 360.0);
@@ -16,7 +18,9 @@ public:
 
     virtual void actualizarFisica(double dt) override;
 
-    void moverHorizontal(int direccion);
+    void acelerarHorizontal(int direccion, double dt);
+    void saltar(double velocidadBase = 460.0);
+    void aterrizarEn(double alturaPlataforma);
     void agregarAnillo();
     void recibirDano();
 
@@ -24,7 +28,10 @@ public:
     int getAnillos() const;
     bool estaEnSuelo() const;
     bool estaMirandoDerecha() const;
+    double getCoefFriccion() const;
+
     void setEnSuelo(bool estado);
+    void setCoefFriccion(double mu);
 };
 
 #endif
