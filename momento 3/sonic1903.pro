@@ -18,7 +18,8 @@ SOURCES += \
     src/agenteartillero.cpp \
     src/motornivel.cpp \
     src/lienzojuego.cpp \
-    src/gestoraudio.cpp
+    src/gestoraudio.cpp \
+    src/ventanaprincipal.cpp
 
 HEADERS += \
     include/entidadfisica.h \
@@ -31,4 +32,5 @@ HEADERS += \
     include/agenteartillero.h \
     include/motornivel.h \
     include/lienzojuego.h \
-    include/gestoraudio.h
+    include/gestoraudio.h \
+    include/ventanaprincipal.h
