@@ -9,8 +9,12 @@ private:
     int anillos;
     bool enSuelo;
     bool mirandoDerecha;
+    bool vistaCenital;
+    bool enSpinDash;
+    double tiempoSpinDash;
     double gravedad;
     double coefFriccionActual;
+    double coefRestitucion;
 
     bool modoHiperVeloz;
     bool modoAcorazado;
@@ -28,24 +32,32 @@ public:
     virtual void actualizarFisica(double dt) override;
 
     void acelerarHorizontal(int direccion, double dt);
+    void moverCenital(int dirX, int dirY, double dt);
     void saltar(double velocidadBase = 460.0);
+    void activarSpinDash(double dirX, double dirY);
+    void resolverReboteMuro(double normalX, double normalY);
+    void aplicarFuerzaViento(double fuerzaX, double fuerzaY, double coefArrastre, double dt);
     void aterrizarEn(double alturaPlataforma);
     void activarCaracteristica(int tipoEstado, double duracionSegundos);
     void agregarAnillo();
     bool recibirDano();
-    void reiniciarEstado(double xInicial, double yInicial);
+    void reiniciarEstado(double xInicial, double yInicial, bool cenital = false);
 
     int getVidas() const;
     int getAnillos() const;
     bool estaEnSuelo() const;
     bool estaMirandoDerecha() const;
+    bool estaEnSpinDash() const;
+    bool esVistaCenital() const;
     bool esHiperVeloz() const;
     bool esAcorazado() const;
     bool esInvulnerable() const;
     double getTiempoEstadoRestante() const;
     double getCoefFriccion() const;
+    double getCoefRestitucion() const;
 
     void setEnSuelo(bool estado);
+    void setVistaCenital(bool cenital);
     void setCoefFriccion(double mu);
     void setVidas(int nuevasVidas);
 };
