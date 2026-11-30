@@ -32,6 +32,18 @@ private:
     bool victoria;
     bool derrota;
 
+    double relojDisparoAgente;
+    double relojCicloViento;
+    bool rafagaVientoActiva;
+    double fuerzaVientoX;
+    double fuerzaVientoY;
+    double ultimoDisparoSonicX;
+    double ultimoDisparoSonicY;
+
+    bool evSalto;
+    bool evItem;
+    bool evExplosion;
+
     PersonajeSonic* sonic;
     AgenteArtillero* agenteNaval;
     std::vector<PlataformaTerreno> plataformas;
@@ -41,7 +53,10 @@ private:
     std::vector<ProyectilMortero*> proyectiles;
 
     void construirNivel1();
+    void construirNivel2();
     void actualizarNivel1(double dt);
+    void actualizarNivel2(double dt);
+    int clasificarManiobraEsquive() const;
 
 public:
     static const int DIFICULTAD_CADETE = 0;
@@ -53,6 +68,10 @@ public:
     void liberarMemoriaNivel();
     void iniciarNivel(int numeroNivel, int nivelDificultad);
     void actualizar(double dt);
+
+    bool consumirEventoSalto();
+    bool consumirEventoItem();
+    bool consumirEventoExplosion();
 
     PersonajeSonic* getSonic() const;
     AgenteArtillero* getAgenteNaval() const;
@@ -67,6 +86,9 @@ public:
     double getTiempoRestante() const;
     int getFragmentosRecolectados() const;
     int getFragmentosMeta() const;
+    int getTorresActivadas() const;
+    bool hayRafagaViento() const;
+    double getFuerzaVientoX() const;
     bool esVictoria() const;
     bool esDerrota() const;
 };
