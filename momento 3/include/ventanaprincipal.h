@@ -8,6 +8,8 @@
 #include <QComboBox>
 #include <QLabel>
 #include <QKeyEvent>
+#include <QPaintEvent>
+#include <QPixmap>
 #include "motornivel.h"
 #include "lienzojuego.h"
 #include "gestoraudio.h"
@@ -19,6 +21,7 @@ private:
     LienzoJuego* lienzo;
     GestorAudio* audio;
     QTimer* timerSimulacion;
+    QPixmap fondoMenu;
 
     QStackedWidget* pilaPantallas;
     int nivelSeleccionado;
@@ -46,6 +49,7 @@ private:
     bool teclaArr;
     bool teclaAba;
 
+    void cargarFondoMenu();
     QWidget* crearPantallaInicio();
     QWidget* crearPantallaSeleccionNivel();
     QWidget* crearPantallaDificultad();
@@ -63,6 +67,7 @@ private slots:
     void cicloJuego();
 
 protected:
+    virtual void paintEvent(QPaintEvent* event) override;
     virtual void keyPressEvent(QKeyEvent* event) override;
     virtual void keyReleaseEvent(QKeyEvent* event) override;
 
