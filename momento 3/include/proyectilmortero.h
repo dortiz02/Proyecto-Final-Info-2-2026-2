@@ -6,8 +6,11 @@
 class ProyectilMortero : public EntidadFisica {
 private:
     double alturaZ;
+    double alturaMaxima;
     double vz;
     double gravedadZ;
+    double radioImpacto;
+    double tiempoExplosion;
     bool haImpactado;
 
 public:
@@ -16,8 +19,12 @@ public:
 
     virtual void actualizarFisica(double dt) override;
 
+    double calcularRadioSombra() const;
+    bool afectaPunto(double px, double py) const;
     double getAlturaZ() const;
+    double getRadioImpacto() const;
     bool verificarImpactoEnMuelle() const;
+    bool explosionReciente() const;
 };
 
 #endif
